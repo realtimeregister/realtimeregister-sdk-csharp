@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo><!-- setting GenerateAssemblyInfo to false causes this bug https://github.com/dotnet/project-system/issues/3934 -->
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RealtimeRegister</AssemblyName>
+    <PackageId>RealtimeRegister</PackageId>
+    <OutputType>Library</OutputType>
+    <Authors>Realtime Register BV</Authors>
+    <Company>Realtime Register BV</Company>
+    <AssemblyTitle>Realtime Register API client</AssemblyTitle>
+    <Description>Realtime Register API client generated from the Realtime Register OpenAPI document</Description>
+    <Copyright>Copyright (c) 2026 Realtime Register BV</Copyright>
+    <RootNamespace>RealtimeRegister</RootNamespace>
+    <Version>0.1.0</Version>
+    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\RealtimeRegister.xml</DocumentationFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/realtimeregister/realtimeregister-sdk-csharp.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>See CHANGELOG.md in the repository</PackageReleaseNotes>
+    <PackageTags>realtimeregister;domains;dns;ssl;api-client</PackageTags>
+    <Nullable>annotations</Nullable>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JsonSubTypes" Version="2.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <PropertyGroup>
+    <Description>The .NET client for the Realtime Register API: domains, contacts, DNS, SSL certificates and the rest of the REST API.</Description>
+    <PackageProjectUrl>https://realtimeregister.com</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

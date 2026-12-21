@@ -1,0 +1,25 @@
+# Hand-managed (survives generation): files the generator would emit that this
+# repository does not want.
+git_push.sh
+RealtimeRegister.sln
+appveyor.yml
+src/RealtimeRegister.Test/*
+src/RealtimeRegister.Test/**
+# the stock plumbing this client does not use: its sender is ApiClient, its settings the
+# RealtimeRegisterClient's constructor arguments, and the spec has no oneOf
+src/RealtimeRegister/Client/Configuration.cs
+src/RealtimeRegister/Client/GlobalConfiguration.cs
+src/RealtimeRegister/Client/IReadableConfiguration.cs
+src/RealtimeRegister/Client/ISynchronousClient.cs
+src/RealtimeRegister/Client/IAsynchronousClient.cs
+src/RealtimeRegister/Client/IApiAccessor.cs
+src/RealtimeRegister/Client/ExceptionFactory.cs
+src/RealtimeRegister/Client/WebRequestPathBuilder.cs
+src/RealtimeRegister/Model/AbstractOpenAPISchema.cs
+# the generator's own copy of the spec, which nothing reads and no package ships
+api/openapi.yaml
+# Hand-written, for the public repository this client is mirrored to: its release workflow
+# and its contributing note. No generator may write there, nor add a workflow of its own.
+.github/*
+.github/**
+CONTRIBUTING.md

@@ -1,0 +1,104 @@
+/*
+ * Realtime Register API: the .NET client
+ *
+ * API version 2.18.0
+ */
+
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.IO;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Text.RegularExpressions;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
+using System.ComponentModel.DataAnnotations;
+using FileParameter = RealtimeRegister.Client.FileParameter;
+using OpenAPIDateConverter = RealtimeRegister.Client.OpenAPIDateConverter;
+
+namespace RealtimeRegister.Model
+{
+    /// <summary>
+    /// A Certificate Signing Request to decode
+    /// </summary>
+    [DataContract(Name = "DecodeCsrCommand")]
+    public partial class DecodeCsrCommand : IValidatableObject
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DecodeCsrCommand" /> class.
+        /// </summary>
+        [JsonConstructorAttribute]
+        protected DecodeCsrCommand() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DecodeCsrCommand" /> class.
+        /// </summary>
+        /// <param name="csr">A valid Certificate Signing Request (required).</param>
+        public DecodeCsrCommand(
+            string csr)
+        {
+            // to ensure "csr" is required (not null)
+            if (csr == null)
+            {
+                throw new ArgumentNullException(nameof(csr), "DecodeCsrCommand requires csr");
+            }
+            this._Csr = csr;
+            this._flagCsr = true;
+        }
+
+        /// <summary>
+        /// A valid Certificate Signing Request
+        /// </summary>
+        [DataMember(Name = "csr", IsRequired = true, EmitDefaultValue = true)]
+        public string Csr
+        {
+            get{ return _Csr;}
+            set
+            {
+                _Csr = value;
+                _flagCsr = true;
+            }
+        }
+        private string _Csr;
+        private bool _flagCsr;
+
+        /// <summary>
+        /// Whether Csr is serialized: true once it was set, by a setter, the
+        /// constructor or the json it was read from.
+        /// </summary>
+        /// <returns>true when Csr was set</returns>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public bool ShouldSerializeCsr()
+        {
+            return _flagCsr;
+        }
+        /// <summary>
+        /// Returns the string presentation of the object
+        /// </summary>
+        /// <returns>String presentation of the object</returns>
+        public override string ToString()
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.Append("class DecodeCsrCommand {\n");
+            sb.Append("  Csr: ").Append(Csr).Append("\n");
+            sb.Append("}\n");
+            return sb.ToString();
+        }
+
+
+        /// <summary>
+        /// To validate all properties of the instance
+        /// </summary>
+        /// <param name="validationContext">Validation context</param>
+        /// <returns>Validation Result</returns>
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            yield break;
+        }
+    }
+
+}

@@ -1,0 +1,117 @@
+# Publishes a release of this repository to NuGet, then creates its GitHub release.
+#
+# This repository is a mirror: the client is generated in a private source repository, whose
+# release pipeline (tools/mirror.sh) pushes one commit and an annotated tag v<version> whose
+# message is the release's CHANGELOG section. The version is baked into the package when it is
+# generated, so this workflow never stamps one: it refuses a tag the package does not carry.
+#
+# NuGet: trusted publishing (OIDC) through NuGet/login, which trades the workflow's identity
+# for an API key that lives one hour - no API key is stored here. The trusted publishing policy
+# on nuget.org names this repository, the workflow file release.yml and the environment
+# `release`; the secret NUGET_USER is the nuget.org profile name (not the e-mail address) of the
+# account that owns the policy.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Check the tag against the package's version
+        run: |
+          version="$(dotnet msbuild src/RealtimeRegister/RealtimeRegister.csproj -nologo -getProperty:Version)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::the tag is $GITHUB_REF_NAME, but src/RealtimeRegister/RealtimeRegister.csproj is at '$version'"
+            exit 1
+          fi
+      - name: Pack
+        run: |
+          dotnet pack src/RealtimeRegister/RealtimeRegister.csproj -c Release -o out --nologo
+          ls "out/RealtimeRegister.${GITHUB_REF_NAME#v}.nupkg"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: out/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to NuGet
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: release
+      url: https://www.nuget.org/packages/RealtimeRegister
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: out/
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      # the key it hands out lives one hour: asked for right before the push
+      - name: Log in to NuGet
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - name: Push
+        # the symbol package (.snupkg) next to it goes along
+        run: |
+          dotnet nuget push "out/RealtimeRegister.${GITHUB_REF_NAME#v}.nupkg" \
+            --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+            --source https://api.nuget.org/v3/index.json
+
+  github-release:
+    name: GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Take the notes from the tag's message
+        run: |
+          # checkout leaves the tag as a plain ref to the commit: fetch the annotated tag itself
+          git fetch --no-tags --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          if [ "$(git cat-file -t "refs/tags/$GITHUB_REF_NAME")" != tag ]; then
+            echo "::error::$GITHUB_REF_NAME is not an annotated tag: it carries no release notes"
+            exit 1
+          fi
+          git for-each-ref "refs/tags/$GITHUB_REF_NAME" --format='%(contents)' >"$RUNNER_TEMP/notes.md"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # a 0.x version is the beta: a prerelease until the major moves
+          prerelease=false
+          case "$GITHUB_REF_NAME" in v0.*) prerelease=true ;; esac
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$prerelease"
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+              --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$prerelease"
+          fi

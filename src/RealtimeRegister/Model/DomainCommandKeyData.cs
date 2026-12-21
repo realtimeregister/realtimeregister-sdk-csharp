@@ -1,0 +1,197 @@
+/*
+ * Realtime Register API: the .NET client
+ *
+ * API version 2.18.0
+ */
+
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.IO;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Text.RegularExpressions;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
+using System.ComponentModel.DataAnnotations;
+using FileParameter = RealtimeRegister.Client.FileParameter;
+using OpenAPIDateConverter = RealtimeRegister.Client.OpenAPIDateConverter;
+
+namespace RealtimeRegister.Model
+{
+    /// <summary>
+    /// DomainCommandKeyData
+    /// </summary>
+    [DataContract(Name = "DomainCommandKeyData")]
+    public partial class DomainCommandKeyData : IValidatableObject
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DomainCommandKeyData" /> class.
+        /// </summary>
+        [JsonConstructorAttribute]
+        protected DomainCommandKeyData() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DomainCommandKeyData" /> class.
+        /// </summary>
+        /// <param name="flags">flags (required).</param>
+        /// <param name="protocol">protocol (required).</param>
+        /// <param name="algorithm">algorithm (required).</param>
+        /// <param name="publicKey">publicKey (required).</param>
+        public DomainCommandKeyData(
+            int flags,
+            int protocol,
+            int algorithm,
+            string publicKey)
+        {
+            this._Flags = flags;
+            this._flagFlags = true;
+            this._Protocol = protocol;
+            this._flagProtocol = true;
+            this._Algorithm = algorithm;
+            this._flagAlgorithm = true;
+            // to ensure "publicKey" is required (not null)
+            if (publicKey == null)
+            {
+                throw new ArgumentNullException(nameof(publicKey), "DomainCommandKeyData requires publicKey");
+            }
+            this._PublicKey = publicKey;
+            this._flagPublicKey = true;
+        }
+
+        /// <summary>
+        /// Gets or Sets Flags
+        /// </summary>
+        [DataMember(Name = "flags", IsRequired = true, EmitDefaultValue = true)]
+        public int Flags
+        {
+            get{ return _Flags;}
+            set
+            {
+                _Flags = value;
+                _flagFlags = true;
+            }
+        }
+        private int _Flags;
+        private bool _flagFlags;
+
+        /// <summary>
+        /// Whether Flags is serialized: true once it was set, by a setter, the
+        /// constructor or the json it was read from.
+        /// </summary>
+        /// <returns>true when Flags was set</returns>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public bool ShouldSerializeFlags()
+        {
+            return _flagFlags;
+        }
+        /// <summary>
+        /// Gets or Sets Protocol
+        /// </summary>
+        [DataMember(Name = "protocol", IsRequired = true, EmitDefaultValue = true)]
+        public int Protocol
+        {
+            get{ return _Protocol;}
+            set
+            {
+                _Protocol = value;
+                _flagProtocol = true;
+            }
+        }
+        private int _Protocol;
+        private bool _flagProtocol;
+
+        /// <summary>
+        /// Whether Protocol is serialized: true once it was set, by a setter, the
+        /// constructor or the json it was read from.
+        /// </summary>
+        /// <returns>true when Protocol was set</returns>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public bool ShouldSerializeProtocol()
+        {
+            return _flagProtocol;
+        }
+        /// <summary>
+        /// Gets or Sets Algorithm
+        /// </summary>
+        [DataMember(Name = "algorithm", IsRequired = true, EmitDefaultValue = true)]
+        public int Algorithm
+        {
+            get{ return _Algorithm;}
+            set
+            {
+                _Algorithm = value;
+                _flagAlgorithm = true;
+            }
+        }
+        private int _Algorithm;
+        private bool _flagAlgorithm;
+
+        /// <summary>
+        /// Whether Algorithm is serialized: true once it was set, by a setter, the
+        /// constructor or the json it was read from.
+        /// </summary>
+        /// <returns>true when Algorithm was set</returns>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public bool ShouldSerializeAlgorithm()
+        {
+            return _flagAlgorithm;
+        }
+        /// <summary>
+        /// Gets or Sets PublicKey
+        /// </summary>
+        [DataMember(Name = "publicKey", IsRequired = true, EmitDefaultValue = true)]
+        public string PublicKey
+        {
+            get{ return _PublicKey;}
+            set
+            {
+                _PublicKey = value;
+                _flagPublicKey = true;
+            }
+        }
+        private string _PublicKey;
+        private bool _flagPublicKey;
+
+        /// <summary>
+        /// Whether PublicKey is serialized: true once it was set, by a setter, the
+        /// constructor or the json it was read from.
+        /// </summary>
+        /// <returns>true when PublicKey was set</returns>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public bool ShouldSerializePublicKey()
+        {
+            return _flagPublicKey;
+        }
+        /// <summary>
+        /// Returns the string presentation of the object
+        /// </summary>
+        /// <returns>String presentation of the object</returns>
+        public override string ToString()
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.Append("class DomainCommandKeyData {\n");
+            sb.Append("  Flags: ").Append(Flags).Append("\n");
+            sb.Append("  Protocol: ").Append(Protocol).Append("\n");
+            sb.Append("  Algorithm: ").Append(Algorithm).Append("\n");
+            sb.Append("  PublicKey: ").Append(PublicKey).Append("\n");
+            sb.Append("}\n");
+            return sb.ToString();
+        }
+
+
+        /// <summary>
+        /// To validate all properties of the instance
+        /// </summary>
+        /// <param name="validationContext">Validation context</param>
+        /// <returns>Validation Result</returns>
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            yield break;
+        }
+    }
+
+}
