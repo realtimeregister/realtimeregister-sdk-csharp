@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -504,9 +504,9 @@ namespace RealtimeRegister.Model
             }
 
             // Period (int) minimum
-            if (this.Period < (int)1)
+            if (this.Period < (int)0)
             {
-                yield return new ValidationResult("Invalid value for Period, must be a value greater than or equal to 1.", new [] { "Period" });
+                yield return new ValidationResult("Invalid value for Period, must be a value greater than or equal to 0.", new [] { "Period" });
             }
 
             yield break;

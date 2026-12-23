@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -69,6 +69,7 @@ namespace RealtimeRegister.Model
         /// <param name="loginName">The login name to the registry (required).</param>
         /// <param name="sendWdrpNotifications">Whether or not WDRP or equivalent notifications are enabled (required).</param>
         /// <param name="sendErrpNotifications">Whether or not ERRP or equivalent notifications are enabled (required).</param>
+        /// <param name="showRdapReseller">Whether or not the reseller is shown in RDAP responses (required).</param>
         /// <param name="tlds">The TLDs activated on this account.</param>
         /// <param name="ianaId">IANA ID of the registrar, only for gTLD registries.</param>
         /// <param name="registrarIdentifier">Identifier of the registrar at the registry, when different from the loginName.</param>
@@ -85,6 +86,7 @@ namespace RealtimeRegister.Model
             string loginName,
             bool sendWdrpNotifications,
             bool sendErrpNotifications,
+            bool showRdapReseller,
             bool registrantChangeApprovalRequired,
             bool registrantChangeTransferLock,
             ApprovalType allowDesignatedAgent,
@@ -115,6 +117,8 @@ namespace RealtimeRegister.Model
             this._flagSendWdrpNotifications = true;
             this._SendErrpNotifications = sendErrpNotifications;
             this._flagSendErrpNotifications = true;
+            this._ShowRdapReseller = showRdapReseller;
+            this._flagShowRdapReseller = true;
             this._RegistrantChangeApprovalRequired = registrantChangeApprovalRequired;
             this._flagRegistrantChangeApprovalRequired = true;
             this._RegistrantChangeTransferLock = registrantChangeTransferLock;
@@ -270,6 +274,32 @@ namespace RealtimeRegister.Model
         public bool ShouldSerializeSendErrpNotifications()
         {
             return _flagSendErrpNotifications;
+        }
+        /// <summary>
+        /// Whether or not the reseller is shown in RDAP responses
+        /// </summary>
+        [DataMember(Name = "showRdapReseller", IsRequired = true, EmitDefaultValue = true)]
+        public bool ShowRdapReseller
+        {
+            get{ return _ShowRdapReseller;}
+            set
+            {
+                _ShowRdapReseller = value;
+                _flagShowRdapReseller = true;
+            }
+        }
+        private bool _ShowRdapReseller;
+        private bool _flagShowRdapReseller;
+
+        /// <summary>
+        /// Whether ShowRdapReseller is serialized: true once it was set, by a setter, the
+        /// constructor or the json it was read from.
+        /// </summary>
+        /// <returns>true when ShowRdapReseller was set</returns>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public bool ShouldSerializeShowRdapReseller()
+        {
+            return _flagShowRdapReseller;
         }
         /// <summary>
         /// The TLDs activated on this account
@@ -543,6 +573,7 @@ namespace RealtimeRegister.Model
             sb.Append("  LoginName: ").Append(LoginName).Append("\n");
             sb.Append("  SendWdrpNotifications: ").Append(SendWdrpNotifications).Append("\n");
             sb.Append("  SendErrpNotifications: ").Append(SendErrpNotifications).Append("\n");
+            sb.Append("  ShowRdapReseller: ").Append(ShowRdapReseller).Append("\n");
             sb.Append("  Tlds: ").Append(Tlds).Append("\n");
             sb.Append("  IanaId: ").Append(IanaId).Append("\n");
             sb.Append("  RegistrarIdentifier: ").Append(RegistrarIdentifier).Append("\n");

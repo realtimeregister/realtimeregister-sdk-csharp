@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -40,12 +40,14 @@ namespace RealtimeRegister.Model
         /// </summary>
         /// <param name="objectType">The type of object that already exist (required).</param>
         /// <param name="identifier">The identifier of the object that already exist (required).</param>
+        /// <param name="processId">The id of the conflicting process, when the existing object is a process of the same customer.</param>
         /// <param name="type">The type of error (required) (by default the one value the api gives this type, when there is only one).</param>
         /// <param name="message">The textual error message (required).</param>
         public ObjectExists(
             string objectType,
             string identifier,
             string message,
+            long? processId = default,
             string? type = default) : base(
             type: type,
             message: message)
@@ -64,6 +66,11 @@ namespace RealtimeRegister.Model
             }
             this._Identifier = identifier;
             this._flagIdentifier = true;
+            if (processId != null)
+            {
+                this._ProcessId = processId.Value;
+                this._flagProcessId = true;
+            }
         }
 
         /// <summary>
@@ -119,6 +126,32 @@ namespace RealtimeRegister.Model
             return _flagIdentifier;
         }
         /// <summary>
+        /// The id of the conflicting process, when the existing object is a process of the same customer
+        /// </summary>
+        [DataMember(Name = "processId", EmitDefaultValue = true)]
+        public long? ProcessId
+        {
+            get{ return _ProcessId;}
+            set
+            {
+                _ProcessId = value;
+                _flagProcessId = true;
+            }
+        }
+        private long? _ProcessId;
+        private bool _flagProcessId;
+
+        /// <summary>
+        /// Whether ProcessId is serialized: true once it was set, by a setter, the
+        /// constructor or the json it was read from.
+        /// </summary>
+        /// <returns>true when ProcessId was set</returns>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public bool ShouldSerializeProcessId()
+        {
+            return _flagProcessId;
+        }
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -129,6 +162,7 @@ namespace RealtimeRegister.Model
             sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  ObjectType: ").Append(ObjectType).Append("\n");
             sb.Append("  Identifier: ").Append(Identifier).Append("\n");
+            sb.Append("  ProcessId: ").Append(ProcessId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

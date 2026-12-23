@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -43,6 +43,9 @@ namespace RealtimeRegister.Model
 
         /// <summary><c>sendErrpNotifications</c>.</summary>
         public static readonly RealtimeRegister.Client.Field<RegistryAccountFields> SendErrpNotifications = new("sendErrpNotifications");
+
+        /// <summary><c>showRdapReseller</c>.</summary>
+        public static readonly RealtimeRegister.Client.Field<RegistryAccountFields> ShowRdapReseller = new("showRdapReseller");
 
         /// <summary><c>tlds</c>.</summary>
         public static readonly RealtimeRegister.Client.Field<RegistryAccountFields> Tlds = new("tlds");

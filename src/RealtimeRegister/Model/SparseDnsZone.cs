@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -73,12 +73,12 @@ namespace RealtimeRegister.Model
         /// <param name="keyData">DNSSEC key data for the zone.</param>
         /// <param name="dnssec">Whether or not the zone is signed with DNSSEC.</param>
         /// <param name="managed">Whether or not the zone is managed through the domain.</param>
-        /// <param name="hostMaster">The email address of the hostmaster.</param>
-        /// <param name="refresh">The time when the slave will try to refresh the zone from the master, in seconds.</param>
-        /// <param name="retry">The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds.</param>
-        /// <param name="expire">Indicates when the zone data is no longer authoritative, in seconds.</param>
-        /// <param name="ttl">The duration that the record may be cached, in seconds.</param>
-        /// <param name="defaultRecords">The default DNS records of the zone.</param>
+        /// <param name="hostMaster">The email address of the hostmaster, absent on a zone with a master when records have not yet been synced.</param>
+        /// <param name="refresh">The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced.</param>
+        /// <param name="retry">The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced.</param>
+        /// <param name="expire">Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced.</param>
+        /// <param name="ttl">The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced.</param>
+        /// <param name="defaultRecords">The default DNS records of the zone, absent on a zone with a master when records have not yet been synced.</param>
         /// <param name="records">The DNS records of the zone.</param>
         public SparseDnsZone(
             long? id = default,
@@ -520,7 +520,7 @@ namespace RealtimeRegister.Model
             return _flagManaged;
         }
         /// <summary>
-        /// The email address of the hostmaster
+        /// The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
         /// </summary>
         [DataMember(Name = "hostMaster", EmitDefaultValue = false)]
         public string? HostMaster
@@ -546,7 +546,7 @@ namespace RealtimeRegister.Model
             return _flagHostMaster;
         }
         /// <summary>
-        /// The time when the slave will try to refresh the zone from the master, in seconds
+        /// The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
         /// </summary>
         [DataMember(Name = "refresh", EmitDefaultValue = true)]
         public int? Refresh
@@ -572,7 +572,7 @@ namespace RealtimeRegister.Model
             return _flagRefresh;
         }
         /// <summary>
-        /// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+        /// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
         /// </summary>
         [DataMember(Name = "retry", EmitDefaultValue = true)]
         public int? Retry
@@ -598,7 +598,7 @@ namespace RealtimeRegister.Model
             return _flagRetry;
         }
         /// <summary>
-        /// Indicates when the zone data is no longer authoritative, in seconds
+        /// Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
         /// </summary>
         [DataMember(Name = "expire", EmitDefaultValue = true)]
         public int? Expire
@@ -624,7 +624,7 @@ namespace RealtimeRegister.Model
             return _flagExpire;
         }
         /// <summary>
-        /// The duration that the record may be cached, in seconds
+        /// The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
         /// </summary>
         [DataMember(Name = "ttl", EmitDefaultValue = true)]
         public int? Ttl
@@ -650,7 +650,7 @@ namespace RealtimeRegister.Model
             return _flagTtl;
         }
         /// <summary>
-        /// The default DNS records of the zone
+        /// The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
         /// </summary>
         [DataMember(Name = "defaultRecords", EmitDefaultValue = false)]
         public List<DnsRecord>? DefaultRecords

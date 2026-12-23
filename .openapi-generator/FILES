@@ -534,6 +534,7 @@ src/RealtimeRegister/Model/ValidateContactCommand.cs
 src/RealtimeRegister/Model/ValidateContactNotification.cs
 src/RealtimeRegister/Model/ValidateContactNotificationPayload.cs
 src/RealtimeRegister/Model/ValidateContactProcess.cs
+src/RealtimeRegister/Model/ValidateContactVerificationCommand.cs
 src/RealtimeRegister/Model/ValidationCategoriesList.cs
 src/RealtimeRegister/Model/ValidationCategory.cs
 src/RealtimeRegister/Model/ValidationCategoryFields.cs

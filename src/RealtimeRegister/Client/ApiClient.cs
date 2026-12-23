@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 using System;
@@ -82,7 +82,7 @@ namespace RealtimeRegister.Client
     /// </remarks>
     internal sealed class ApiClient
     {
-        private const string UserAgent = "rtr-csharp/0.1.0";
+        private const string UserAgent = "rtr-csharp/0.1.1";
 
         private readonly HttpClient _http;
         private readonly string _authorization;

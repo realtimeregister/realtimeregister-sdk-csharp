@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -80,11 +80,10 @@ namespace RealtimeRegister.Model
         /// <param name="internationalizedPostalInfo">The internationalized postal info, when the contact itself is localized.</param>
         /// <param name="status">The status of the contact.</param>
         /// <param name="id">Registry contact id (required).</param>
-        /// <param name="authcode">Registry contact auth code (required).</param>
+        /// <param name="authcode">Registry contact auth code, when the registry has one.</param>
         /// <param name="registrar">Registrar of contact.</param>
         public ContactInfo(
             string id,
-            string authcode,
             string? organization = default,
             string? name = default,
             List<string>? addressLine = default,
@@ -99,6 +98,7 @@ namespace RealtimeRegister.Model
             PostalInfoType? postalInfoType = default,
             ContactInfo? internationalizedPostalInfo = default,
             List<ContactStatus>? status = default,
+            string? authcode = default,
             string? registrar = default)
         {
             // to ensure "id" is required (not null)
@@ -108,13 +108,6 @@ namespace RealtimeRegister.Model
             }
             this._Id = id;
             this._flagId = true;
-            // to ensure "authcode" is required (not null)
-            if (authcode == null)
-            {
-                throw new ArgumentNullException(nameof(authcode), "ContactInfo requires authcode");
-            }
-            this._Authcode = authcode;
-            this._flagAuthcode = true;
             this._Organization = organization;
             if (this.Organization != null)
             {
@@ -184,6 +177,11 @@ namespace RealtimeRegister.Model
             if (this.Status != null)
             {
                 this._flagStatus = true;
+            }
+            this._Authcode = authcode;
+            if (this.Authcode != null)
+            {
+                this._flagAuthcode = true;
             }
             this._Registrar = registrar;
             if (this.Registrar != null)
@@ -557,10 +555,10 @@ namespace RealtimeRegister.Model
             return _flagId;
         }
         /// <summary>
-        /// Registry contact auth code
+        /// Registry contact auth code, when the registry has one
         /// </summary>
-        [DataMember(Name = "authcode", IsRequired = true, EmitDefaultValue = true)]
-        public string Authcode
+        [DataMember(Name = "authcode", EmitDefaultValue = false)]
+        public string? Authcode
         {
             get{ return _Authcode;}
             set
@@ -569,7 +567,7 @@ namespace RealtimeRegister.Model
                 _flagAuthcode = true;
             }
         }
-        private string _Authcode;
+        private string? _Authcode;
         private bool _flagAuthcode;
 
         /// <summary>

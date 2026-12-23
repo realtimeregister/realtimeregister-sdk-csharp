@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -59,6 +59,12 @@ namespace RealtimeRegister.Model
 
         /// <summary>By sendErrpNotifications, descending.</summary>
         public static readonly RealtimeRegister.Client.Order<RegistryAccountFilter> SendErrpNotificationsDesc = new("-sendErrpNotifications");
+
+        /// <summary>By showRdapReseller, ascending.</summary>
+        public static readonly RealtimeRegister.Client.Order<RegistryAccountFilter> ShowRdapReseller = new("showRdapReseller");
+
+        /// <summary>By showRdapReseller, descending.</summary>
+        public static readonly RealtimeRegister.Client.Order<RegistryAccountFilter> ShowRdapResellerDesc = new("-showRdapReseller");
 
         /// <summary>By ianaId, ascending.</summary>
         public static readonly RealtimeRegister.Client.Order<RegistryAccountFilter> IanaId = new("ianaId");

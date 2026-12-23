@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -33,13 +33,20 @@ namespace RealtimeRegister.Model
         /// Initializes a new instance of the <see cref="ValidateContactCommand" /> class.
         /// </summary>
         /// <param name="categories">List of categories to validate, may be omitted when verifications are given.</param>
+        /// <param name="verifications">List of verifications to request, may be omitted when categories are given.</param>
         public ValidateContactCommand(
-            List<string>? categories = default)
+            List<string>? categories = default,
+            List<ValidateContactVerificationCommand>? verifications = default)
         {
             this._Categories = categories;
             if (this.Categories != null)
             {
                 this._flagCategories = true;
+            }
+            this._Verifications = verifications;
+            if (this.Verifications != null)
+            {
+                this._flagVerifications = true;
             }
         }
 
@@ -70,6 +77,32 @@ namespace RealtimeRegister.Model
             return _flagCategories;
         }
         /// <summary>
+        /// List of verifications to request, may be omitted when categories are given
+        /// </summary>
+        [DataMember(Name = "verifications", EmitDefaultValue = false)]
+        public List<ValidateContactVerificationCommand>? Verifications
+        {
+            get{ return _Verifications;}
+            set
+            {
+                _Verifications = value;
+                _flagVerifications = true;
+            }
+        }
+        private List<ValidateContactVerificationCommand>? _Verifications;
+        private bool _flagVerifications;
+
+        /// <summary>
+        /// Whether Verifications is serialized: true once it was set, by a setter, the
+        /// constructor or the json it was read from.
+        /// </summary>
+        /// <returns>true when Verifications was set</returns>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public bool ShouldSerializeVerifications()
+        {
+            return _flagVerifications;
+        }
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -78,6 +111,7 @@ namespace RealtimeRegister.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class ValidateContactCommand {\n");
             sb.Append("  Categories: ").Append(Categories).Append("\n");
+            sb.Append("  Verifications: ").Append(Verifications).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

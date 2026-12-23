@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -32,29 +32,22 @@ namespace RealtimeRegister.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateContactRegistryPropertiesCommand" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected UpdateContactRegistryPropertiesCommand() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="UpdateContactRegistryPropertiesCommand" /> class.
-        /// </summary>
-        /// <param name="properties">Contact registry properties, map of property name and property value (required).</param>
+        /// <param name="properties">Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted.</param>
         public UpdateContactRegistryPropertiesCommand(
-            Dictionary<string, string> properties)
+            Dictionary<string, string>? properties = default)
         {
-            // to ensure "properties" is required (not null)
-            if (properties == null)
-            {
-                throw new ArgumentNullException(nameof(properties), "UpdateContactRegistryPropertiesCommand requires properties");
-            }
             this._Properties = properties;
-            this._flagProperties = true;
+            if (this.Properties != null)
+            {
+                this._flagProperties = true;
+            }
         }
 
         /// <summary>
-        /// Contact registry properties, map of property name and property value
+        /// Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted
         /// </summary>
-        [DataMember(Name = "properties", IsRequired = true, EmitDefaultValue = true)]
-        public Dictionary<string, string> Properties
+        [DataMember(Name = "properties", EmitDefaultValue = false)]
+        public Dictionary<string, string>? Properties
         {
             get{ return _Properties;}
             set
@@ -63,7 +56,7 @@ namespace RealtimeRegister.Model
                 _flagProperties = true;
             }
         }
-        private Dictionary<string, string> _Properties;
+        private Dictionary<string, string>? _Properties;
         private bool _flagProperties;
 
         /// <summary>

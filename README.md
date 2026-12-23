@@ -3,7 +3,7 @@
 The .NET client for the [Realtime Register API](https://realtimeregister.com/docs/api/):
 domains, contacts, DNS, SSL certificates and the rest of the REST API, for .NET 10 and later.
 
-- API version: 2.18.0
+- API version: 2.18.1
 
 ## Installation
 
@@ -14,7 +14,7 @@ domains, contacts, DNS, SSL certificates and the rest of the REST API, for .NET 
 From [NuGet](https://www.nuget.org/packages/RealtimeRegister):
 
 ```
-dotnet add package RealtimeRegister --version 0.1.0
+dotnet add package RealtimeRegister --version 0.1.1
 ```
 
 ## Getting started

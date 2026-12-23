@@ -1,7 +1,7 @@
 /*
  * Realtime Register API: the .NET client
  *
- * API version 2.18.0
+ * API version 2.18.1
  */
 
 
@@ -50,6 +50,9 @@ namespace RealtimeRegister.Model
 
         /// <summary><c>sendErrpNotifications</c>, a boolean. The listing can also order by it.</summary>
         public static readonly RealtimeRegister.Client.BooleanField<RegistryAccountFilter> SendErrpNotifications = new("sendErrpNotifications");
+
+        /// <summary><c>showRdapReseller</c>, a boolean. The listing can also order by it.</summary>
+        public static readonly RealtimeRegister.Client.BooleanField<RegistryAccountFilter> ShowRdapReseller = new("showRdapReseller");
 
         /// <summary><c>ianaId</c>, an integer. The listing can also order by it.</summary>
         public static readonly RealtimeRegister.Client.NumberField<int, RegistryAccountFilter> IanaId = new("ianaId");

@@ -12,7 +12,7 @@
     <Description>Realtime Register API client generated from the Realtime Register OpenAPI document</Description>
     <Copyright>Copyright (c) 2026 Realtime Register BV</Copyright>
     <RootNamespace>RealtimeRegister</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\RealtimeRegister.xml</DocumentationFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/realtimeregister/realtimeregister-sdk-csharp.git</RepositoryUrl>
